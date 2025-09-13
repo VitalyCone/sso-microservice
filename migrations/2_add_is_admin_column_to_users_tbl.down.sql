@@ -1,0 +1,1 @@
+DROP COLUMN is_admin FROM users;

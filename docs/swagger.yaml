@@ -1,0 +1,75 @@
+definitions:
+  dto.LoginRequest:
+    properties:
+      app_id:
+        type: integer
+      email:
+        type: string
+      password:
+        type: string
+    type: object
+  dto.RegisterRequest:
+    properties:
+      email:
+        type: string
+      password:
+        minLength: 6
+        type: string
+    required:
+    - email
+    - password
+    type: object
+info:
+  contact: {}
+paths:
+  /v1/login:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: req
+        in: body
+        name: loginRequest
+        required: true
+        schema:
+          $ref: '#/definitions/dto.LoginRequest'
+      produces:
+      - application/json
+      responses: {}
+      summary: Login in
+      tags:
+      - Auth
+  /v1/register:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: req
+        in: body
+        name: registerRequest
+        required: true
+        schema:
+          $ref: '#/definitions/dto.RegisterRequest'
+      produces:
+      - application/json
+      responses: {}
+      summary: Register
+      tags:
+      - Auth
+  /v1/user/{id}/is_admin:
+    get:
+      consumes:
+      - application/json
+      parameters:
+      - description: user_id
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses: {}
+      summary: Is Admin
+      tags:
+      - User
+swagger: "2.0"
